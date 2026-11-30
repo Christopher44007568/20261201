@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>行政区划代码归一器（本地版）</title>
+  </head>
+  <body>
+    <header style="padding:20px 24px 0;max-width:1280px;margin:0 auto">
+      <h1 style="margin:0;font-size:22px">行政区划代码归一器</h1>
+      <p class="muted" style="margin:6px 0 0">
+        纯浏览器本地运行 · Web Components + TypeScript · 不连接后端、模型 API、云存储或平台账号
+      </p>
+    </header>
+    <main style="max-width:1280px;margin:0 auto;padding:16px 24px 40px">
+      <file-import-panel></file-import-panel>
+      <stats-dashboard></stats-dashboard>
+      <result-table></result-table>
+      <export-panel></export-panel>
+    </main>
+    <detail-drawer></detail-drawer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
