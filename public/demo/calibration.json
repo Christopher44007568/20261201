@@ -1,0 +1,180 @@
+{
+  "version": "1.0",
+  "name": "城市环境观测网络",
+  "defaultTimezone": "Asia/Shanghai",
+  "rules": [
+    {
+      "id": "sh01-th01-temperature",
+      "station": "SH-01",
+      "device": "TH-01",
+      "parameter": "temperature",
+      "unit": "°C",
+      "min": -40,
+      "max": 60,
+      "scale": 1,
+      "offset": 0,
+      "acceptedUnits": ["°C", "°F"],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "id": "sh01-th01-humidity",
+      "station": "SH-01",
+      "device": "TH-01",
+      "parameter": "humidity",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "acceptedUnits": ["%"]
+    },
+    {
+      "id": "sh01-th01-pressure",
+      "station": "SH-01",
+      "device": "TH-01",
+      "parameter": "pressure",
+      "unit": "hPa",
+      "min": 850,
+      "max": 1100,
+      "acceptedUnits": ["hPa"]
+    },
+    {
+      "id": "sh01-th01-pm25",
+      "station": "SH-01",
+      "device": "TH-01",
+      "parameter": "pm25",
+      "unit": "µg/m³",
+      "min": 0,
+      "max": 150,
+      "acceptedUnits": ["µg/m³"]
+    },
+    {
+      "id": "sh01-ws02-wind",
+      "station": "SH-01",
+      "device": "WS-02",
+      "parameter": "wind_speed",
+      "unit": "m/s",
+      "min": 0,
+      "max": 30,
+      "acceptedUnits": ["m/s", "km/h"]
+    },
+    {
+      "id": "bj01-aq01-pm25",
+      "station": "BJ-01",
+      "device": "AQ-01",
+      "parameter": "pm25",
+      "unit": "µg/m³",
+      "min": 0,
+      "max": 150,
+      "acceptedUnits": ["µg/m³"]
+    },
+    {
+      "id": "bj01-aq01-temperature",
+      "station": "BJ-01",
+      "device": "AQ-01",
+      "parameter": "temperature",
+      "unit": "°C",
+      "min": -40,
+      "max": 60,
+      "acceptedUnits": ["°C", "°F"]
+    },
+    {
+      "id": "bj01-aq01-humidity",
+      "station": "BJ-01",
+      "device": "AQ-01",
+      "parameter": "humidity",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "acceptedUnits": ["%"]
+    },
+    {
+      "id": "bj01-aq01-pressure",
+      "station": "BJ-01",
+      "device": "AQ-01",
+      "parameter": "pressure",
+      "unit": "hPa",
+      "min": 850,
+      "max": 1100,
+      "acceptedUnits": ["hPa", "Pa"]
+    },
+    {
+      "id": "gz01-wx01-temperature",
+      "station": "GZ-01",
+      "device": "WX-01",
+      "parameter": "temperature",
+      "unit": "°C",
+      "min": -30,
+      "max": 55,
+      "acceptedUnits": ["°C", "°F"]
+    },
+    {
+      "id": "gz01-wx01-humidity",
+      "station": "GZ-01",
+      "device": "WX-01",
+      "parameter": "humidity",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "acceptedUnits": ["%"]
+    },
+    {
+      "id": "gz01-wx01-pressure",
+      "station": "GZ-01",
+      "device": "WX-01",
+      "parameter": "pressure",
+      "unit": "hPa",
+      "min": 850,
+      "max": 1100,
+      "acceptedUnits": ["hPa", "Pa"]
+    },
+    {
+      "id": "gz01-wx01-wind",
+      "station": "GZ-01",
+      "device": "WX-01",
+      "parameter": "wind_speed",
+      "unit": "m/s",
+      "min": 0,
+      "max": 45,
+      "acceptedUnits": ["m/s", "km/h"]
+    },
+    {
+      "id": "cd01-th09-temperature",
+      "station": "CD-01",
+      "device": "TH-09",
+      "parameter": "temperature",
+      "unit": "°C",
+      "min": -25,
+      "max": 55,
+      "acceptedUnits": ["°C", "°F"]
+    },
+    {
+      "id": "cd01-th09-humidity",
+      "station": "CD-01",
+      "device": "TH-09",
+      "parameter": "humidity",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "acceptedUnits": ["%"]
+    },
+    {
+      "id": "cd01-th09-pressure",
+      "station": "CD-01",
+      "device": "TH-09",
+      "parameter": "pressure",
+      "unit": "hPa",
+      "min": 850,
+      "max": 1100,
+      "acceptedUnits": ["hPa"]
+    },
+    {
+      "id": "cd01-th09-pm25",
+      "station": "CD-01",
+      "device": "TH-09",
+      "parameter": "pm25",
+      "unit": "µg/m³",
+      "min": 0,
+      "max": 150,
+      "acceptedUnits": ["µg/m³"]
+    }
+  ]
+}
