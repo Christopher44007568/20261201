@@ -1,0 +1,6 @@
+{"event_id":"US-2001","device_id":"GW-7","device_profile":"SENSOR-US","region":"New York","timestamp":"2026-03-08T01:30:00","value":"21.3"}
+{"event_id":"US-2002","device_id":"GW-7","device_profile":"SENSOR-US","region":"New York","timestamp":"2026-03-08T02:30:00","value":"21.1"}
+{"event_id":"US-2003","device_id":"GW-7","device_profile":"SENSOR-US","region":"New York","timestamp":"2026-03-08T03:30:00","value":"20.9"}
+{"event_id":"US-2004","device_id":"GW-8","device_profile":"SENSOR-US","region":"NYC","timestamp":"2026-11-01T01:15:00","value":"17.5"}
+{"event_id":"US-2005","device_id":"GW-8","device_profile":"SENSOR-US","region":"NYC","timestamp":"2026-11-01T01:45:00","value":"17.4"}
+{"event_id":"US-2006","device_id":"GW-8","device_profile":"SENSOR-US","region":"NYC","timestamp":"2026-11-01T02:15:00","value":"17.2"}
