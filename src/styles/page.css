@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --ink: #25231f;
+  --ink-soft: #575148;
+  --muted: #7c7569;
+  --paper: #f7f4ec;
+  --paper-deep: #efeade;
+  --line: #d9d1c2;
+  --line-soft: #e9e3d8;
+  --vermilion: #b8472f;
+  --vermilion-dark: #963520;
+  --sage: #4d6b58;
+  --sage-soft: #e6ede5;
+  --ochre: #9a6a27;
+  --ochre-soft: #f4ead7;
+  --shadow: 0 12px 36px rgba(59, 48, 32, 0.08);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
