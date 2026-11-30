@@ -1,0 +1,15 @@
+id,group,seq,value,status
+a1,A组,1,10,active
+a2,A组,2,12,active
+a3,A组,3,0,active
+a4,A组,4,-5,active
+a5,A组,5,11,active
+b1,B组,1,0,active
+b2,B组,2,0,active
+b3,B组,3,,active
+c1,C组,1,50,active
+c2,C组,2,,active
+c3,C组,3,95,active
+c4,C组,4,51,draft
+c5,C组,5,49,archived
+c6,C组,6,50,excluded
