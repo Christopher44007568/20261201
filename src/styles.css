@@ -1,0 +1,59 @@
+:root {
+  color: #252922;
+  background: #f3f0e8;
+  font-family:
+    "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #252922;
+  --muted: #74786d;
+  --paper: #fbfaf6;
+  --canvas: #f3f0e8;
+  --line: #dedbcf;
+  --line-soft: #ebe8df;
+  --moss: #3f6448;
+  --moss-soft: #e3eadf;
+  --clay: #b96642;
+  --clay-soft: #f6e5db;
+  --amber: #a87328;
+  --amber-soft: #f7eed9;
+  --shadow: 0 18px 50px rgb(54 50 38 / 8%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgb(255 255 255 / 70%), transparent 30%),
+    var(--canvas);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+cite-app {
+  display: block;
+  min-height: 100vh;
+}
+
+::selection {
+  color: #fff;
+  background: #52725a;
+}
