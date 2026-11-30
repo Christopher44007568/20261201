@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>转录批次质检包构建器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>转录批次质检包构建器</h1>
+    <p class="subtitle">纯本地运行 · 不连接任何后端 / 模型 API / 云存储</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="panel-import">
+      <h2>1. 导入文件</h2>
+      <div class="import-row">
+        <label class="btn">
+          导入转录文本 (.txt)
+          <input type="file" id="input-transcripts" accept=".txt,text/plain" multiple hidden>
+        </label>
+        <label class="btn">
+          导入词表 (.txt)
+          <input type="file" id="input-glossaries" accept=".txt,text/plain" multiple hidden>
+        </label>
+        <button class="btn btn-ghost" id="btn-sample">加载示例数据</button>
+        <button class="btn btn-danger-ghost" id="btn-reset">清空全部</button>
+      </div>
+      <div id="glossary-list" class="glossary-list"></div>
+      <div class="forbidden-config">
+        <label for="forbidden-tokens">禁用标记（每行一个）：</label>
+        <textarea id="forbidden-tokens" rows="4" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-files">
+      <h2>2. 转录文件 <span class="hint">（勾选决定哪些文件进入交付包与统计）</span></h2>
+      <div id="file-list" class="file-list"></div>
+    </section>
+
+    <section class="panel" id="panel-check">
+      <h2>3. 质检与修复</h2>
+      <div class="check-actions">
+        <button class="btn btn-primary" id="btn-run-check">运行质检</button>
+        <button class="btn" id="btn-fix-all" disabled>批量修复全部问题</button>
+      </div>
+      <div id="findings" class="findings"></div>
+    </section>
+
+    <section class="panel" id="panel-stats">
+      <h2>4. 统计与导出</h2>
+      <div id="stats" class="stats"></div>
+      <div class="export-row">
+        <button class="btn btn-primary" id="btn-export" disabled>导出交付包 (.zip)</button>
+        <span class="hint">交付包仅包含已勾选文件的当前版本 + 质检报告</span>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-fixlog">
+      <h2>5. 修复记录 <span class="hint">（每项修复均保留原文上下文）</span></h2>
+      <div id="fix-log" class="fix-log"></div>
+    </section>
+  </main>
+
+  <script type="module" src="dist/app.js"></script>
+</body>
+</html>
