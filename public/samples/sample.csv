@@ -1,0 +1,5 @@
+citation_key,type,authors,year,title,journal,volume,issue,pages,doi,publisher
+li2023survey,conference,"Li, Wei and Chen, Xiao",2023,A Survey of Reference Parsing Pipelines,Proceedings of the Digital Library Conference,,,45-59,10.1145/3583782.3583801,
+,article,"Brown, Emma and Davis, Paul",2025,Open Metadata Standards for Libraries,Library Quarterly,51,2,77-94,,
+park2019book,book,"Park, Joon-ho",2019,Handbook of Scholarly Communication,,,,,10.1017/CBO9781139021,Academic Press
+zhang_bad_year,article,"Zhang, Yu",1899,Edge Cases in Year Normalization,Data Journal,12,,12-20,10.1234/dataj.2019.002,

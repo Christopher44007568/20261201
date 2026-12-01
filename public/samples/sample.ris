@@ -1,0 +1,35 @@
+TY  - JOUR
+ID  - smith2024deep
+AU  - Smith, John A.
+AU  - Garcia, Maria
+AU  - Muller, Hans
+TI  - Deep Learning for Bibliographic Record Matching
+JO  - Journal of Information Science
+VL  - 48
+IS  - 3
+SP  - 312
+EP  - 328
+PY  - 2024
+DO  - 10.1177/01655515231201
+LA  - en
+ER  - 
+TY  - THES
+ID  - zhao2021thesis
+AU  - Zhao, Qian
+TI  - Ontology-Based Metadata Quality Assessment
+PB  - University of Beijing
+CY  - Beijing
+PY  - 2021
+UR  - https://example.edu/thesis/zhao2021
+KW  - metadata
+KW  - ontology
+ER  - 
+TY  - CONF
+AU  - Tanaka, Haruki
+TI  - Crowdsourced Citation Correction Workflows
+T2  - International Symposium on Bibliometrics
+PY  - 2020
+SP  - 201
+EP  - 214
+DO  - 10.1007/978-3-030-50123-4_15
+ER  - 
