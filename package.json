@@ -1,0 +1,23 @@
+{
+  "name": "inspection-snapshot-aligner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.ts && esbuild tests/smoke.test.tsx --bundle --packages=external --jsx=automatic --jsx-import-source=preact --format=cjs --platform=node --outfile=dist-test/smoke.test.cjs --log-level=warning && node --test dist-test/smoke.test.cjs"
+  },
+  "dependencies": {
+    "preact": "^10.25.4"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.9.3",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.20.7",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
