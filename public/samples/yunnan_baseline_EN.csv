@@ -1,0 +1,8 @@
+respondent_id,village,household_size,head_age,land_area,annual_income,piped_water,irrigation,migration_months,crop_income
+EN-001,Longtan,5,61,11.5,57000,yes,yes,8,23000
+EN-002,Longtan,2,33,2.4,39000,yes,no,2,8000
+EN-003,Shiqiao,7,58,18,76000,no,yes,10,27000
+EN-004,Shiqiao,3,41,0,42000,yes,yes,5,4500
+EN-005,Riverbend,4,47,9.6,61000,yes,no,6,19000
+EN-006,Riverbend,1,72,4.1,18000,yes,no,0,6000
+EN-007,Longtan,6,39,13.7,88000,no,no,11,31000

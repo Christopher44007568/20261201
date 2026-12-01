@@ -1,0 +1,8 @@
+identifiant;village;taille du ménage;âge;surface cultivée;revenu annuel;eau courante;irrigation;mois de migration;revenu agricole
+FR-001;Mont Clair;4;55;7,5;52000;oui;oui;4;17000
+FR-002;Mont Clair;1;69;-99;15000;non;non;0;0
+FR-003;Rivière;6;49;16;68000;oui;non;7;24000
+FR-004;Rivière;3;36;0;33000;oui;oui;3;4200
+FR-005;Pierre Blanche;5;63;10,2;59000;non;oui;9;21000
+FR-006;Pierre Blanche;2;31;4,8;36000;oui;non;1;9000
+FR-007;Mont Clair;8;46;21,5;81000;oui;oui;12;28000
