@@ -1,0 +1,60 @@
+:root {
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    sans-serif;
+  color: #292620;
+  background: #e9e5dc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #292620;
+  --ink-soft: #6f6a60;
+  --ink-faint: #9b958a;
+  --paper: #fbfaf6;
+  --paper-deep: #f3f0e8;
+  --line: #ded9ce;
+  --line-strong: #cbc4b6;
+  --accent: #a7472b;
+  --accent-dark: #85341f;
+  --accent-soft: #f6e8e1;
+  --olive: #53634b;
+  --olive-soft: #e8ede4;
+  --amber: #9a6a24;
+  --amber-soft: #fbf0d9;
+  --danger: #ad3d33;
+  --danger-soft: #f8e7e4;
+  --shadow-sm: 0 1px 2px rgba(45, 37, 24, 0.05);
+  --shadow-md: 0 14px 35px rgba(45, 37, 24, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 255, 255, 0.85), transparent 28%),
+    linear-gradient(135deg, #eae6dd 0%, #e3ded3 100%);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  color: #fff;
+  background: #a7472b;
+}
