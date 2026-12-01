@@ -1,0 +1,1 @@
+{"root":["./src/csv.ts","./src/guess.ts","./src/main.ts","./src/merge.ts","./src/types.ts","./src/vite-env.d.ts","./src/App.vue","./src/components/ConflictList.vue","./src/components/DropZone.vue","./src/components/MappingPanel.vue","./src/components/ResultTable.vue"],"version":"5.7.3"}
