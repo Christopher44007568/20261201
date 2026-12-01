@@ -1,0 +1,23 @@
+{
+  "name": "corpus-segment-repair",
+  "version": "1.0.0",
+  "private": true,
+  "description": "离线语料分段清单修复器：合并章节 JSON、段落索引与文件清单，重建分段树并导出新索引（纯浏览器本地处理）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:perf": "vitest run test/search.test.ts"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "happy-dom": "^15.11.7",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
