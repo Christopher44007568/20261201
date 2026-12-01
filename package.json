@@ -1,0 +1,17 @@
+{
+  "name": "rule-extraction-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-local, model-free text rule extraction workbench (native TypeScript + DOM/CSS).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import ./scripts/ts-register.mjs --test --experimental-strip-types \"tests/*.test.ts\"",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3"
+  }
+}
