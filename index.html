@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>事件流修复控制台</title>
+    <link rel="stylesheet" href="./src/ui/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>事件流修复控制台</h1>
+      <p class="subtitle">
+        本地 NDJSON 导入 · Web Worker 流式检测 · 断点截取 / 占位补入 / 冲突段重排
+      </p>
+      <div class="privacy-note">
+        纯浏览器本地运行：不连接后端、模型 API、云存储或平台账号，所有数据仅存于本机内存与 IndexedDB。
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="source-panel">
+        <h2>1. 数据源</h2>
+        <div class="control-row">
+          <label class="field">
+            合成事件行数
+            <input id="synthetic-lines" type="number" value="100000" min="1000" step="1000" />
+          </label>
+          <label class="field">
+            随机种子
+            <input id="synthetic-seed" type="number" value="7" min="0" />
+          </label>
+          <button id="start-synthetic" class="primary">启动合成流</button>
+        </div>
+        <div class="control-row">
+          <label class="field file-field">
+            导入 NDJSON 文件
+            <input id="file-input" type="file" accept=".ndjson,.jsonl,.txt" />
+          </label>
+          <span id="file-meta" class="muted"></span>
+        </div>
+        <div class="control-row">
+          <label class="field">
+            恢复历史会话
+            <select id="session-select">
+              <option value="">（选择已保存会话）</option>
+            </select>
+          </label>
+          <button id="load-session">载入</button>
+          <button id="delete-session" class="danger">删除</button>
+        </div>
+      </section>
+
+      <section class="panel" id="run-panel">
+        <h2>2. 处理与取消</h2>
+        <div class="control-row">
+          <button id="cancel-btn" class="danger" disabled>取消任务（释放 Worker）</button>
+          <button id="resume-btn" disabled>恢复并继续处理</button>
+          <span id="worker-status" class="status-pill">Worker：未创建</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+          <span id="progress-text" class="muted">0 行</span>
+        </div>
+        <div id="run-status" class="muted">空闲</div>
+      </section>
+
+      <section class="panel" id="repair-panel">
+        <h2>3. 断点与修复</h2>
+        <div class="control-row">
+          <label class="field">
+            断点名称
+            <input id="cp-label" type="text" placeholder="例如：处理到 20 万行" />
+          </label>
+          <button id="add-checkpoint" disabled>在当前位置建立断点</button>
+        </div>
+        <div class="control-row">
+          <label class="field">
+            占位事件序号
+            <input id="placeholder-seq" type="number" min="1" placeholder="缺失的 seq" />
+          </label>
+          <button id="add-placeholder" disabled>补入占位事件</button>
+        </div>
+        <div class="control-row">
+          <label class="field">
+            重排起始 seq
+            <input id="reorder-start" type="number" min="1" />
+          </label>
+          <label class="field">
+            重排序号（逗号分隔）
+            <input id="reorder-seqs" type="text" placeholder="例如 12,10,11 -> 10,11,12" />
+          </label>
+          <button id="apply-reorder" disabled>重排冲突段</button>
+        </div>
+        <div>
+          <h3>断点列表</h3>
+          <ul id="checkpoint-list" class="record-list empty">暂无断点</ul>
+        </div>
+        <div>
+          <h3>修复日志</h3>
+          <ul id="repair-list" class="record-list empty">暂无修复记录</ul>
+        </div>
+      </section>
+
+      <section class="panel wide" id="stats-panel">
+        <h2>4. 检测结果与计数</h2>
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-label">总行数</span><strong id="stat-total">0</strong></div>
+          <div class="stat"><span class="stat-label">正常接受</span><strong id="stat-accepted">0</strong></div>
+          <div class="stat warn"><span class="stat-label">序号跳跃</span><strong id="stat-gap">0</strong></div>
+          <div class="stat warn"><span class="stat-label">重复事件</span><strong id="stat-duplicate">0</strong></div>
+          <div class="stat warn"><span class="stat-label">乱序到达</span><strong id="stat-outoforder">0</strong></div>
+          <div class="stat"><span class="stat-label">占位补入</span><strong id="stat-placeholder">0</strong></div>
+          <div class="stat"><span class="stat-label">坏行</span><strong id="stat-malformed">0</strong></div>
+          <div class="stat"><span class="stat-label">不同序号数</span><strong id="stat-seen">0</strong></div>
+        </div>
+        <h3>异常样本（每类最多 250 条，计数保持全量）</h3>
+        <div class="table-wrap">
+          <table id="anomaly-table">
+            <thead>
+              <tr><th>行号</th><th>类型</th><th>序号</th><th>上一序号</th><th>缺失数</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="overflow-note" class="muted hidden"></div>
+      </section>
+
+      <section class="panel wide" id="acceptance-panel">
+        <h2>5. 验收自测（500 万行）</h2>
+        <p class="muted">
+          在浏览器内对比「单次完整处理」与「中途取消 + 释放 Worker + 断点恢复」的最终计数，
+          并验证取消后 Worker 确实被终止。预计耗时数十秒。
+        </p>
+        <div class="control-row">
+          <label class="field">
+            取消位置（行）
+            <input id="accept-cancel-at" type="number" value="2500000" min="1000" step="1000" />
+          </label>
+          <button id="accept-run" class="primary">运行 500 万行验收</button>
+        </div>
+        <pre id="accept-output" class="accept-output">尚未运行</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main/main.ts"></script>
+  </body>
+  </html>
