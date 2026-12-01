@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  --border: #d0d7de;
+  --bg: #f6f8fa;
+  --accent: #0969da;
+  --ok: #1a7f37;
+  --err: #cf222e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: #1f2328;
+}
+
+header {
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+header p {
+  margin: 0;
+  color: #57606a;
+  font-size: 13px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button,
+.file-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:hover:not(:disabled),
+.file-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+textarea {
+  width: 100%;
+  min-height: 320px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  resize: vertical;
+}
+
+plan-viewer {
+  display: block;
+  max-height: 380px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+plan-viewer h3 {
+  font-size: 13px;
+  margin: 4px 0 8px;
+}
+
+plan-viewer h4 {
+  font-size: 12px;
+  margin: 10px 0 4px;
+  color: #57606a;
+}
+
+.op-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.op-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.op-path {
+  color: #57606a;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.op-values code {
+  background: var(--bg);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+}
+
+.op-values .before {
+  color: var(--err);
+}
+
+.op-values .after {
+  color: var(--ok);
+}
+
+.status,
+.validation {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.issue.error,
+.fail {
+  color: var(--err);
+}
+
+.issue.warning {
+  color: #9a6700;
+}
+
+.empty {
+  color: #57606a;
+  font-size: 12px;
+}

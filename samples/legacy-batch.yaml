@@ -1,0 +1,51 @@
+experiment:
+  name: thermal-stress-batch
+  version: 1
+  timeout: 300
+  memory: 512
+  retries: 3
+  strategy: linear
+  debug: true
+  steps:
+    - id: s1
+      action: measure
+      delay: 1500
+      tags: []
+      conditions:
+        - when:
+            metric: temperature
+            op: gt
+            value: 80
+          then:
+            action: abort
+            params: {}
+        - when:
+            metric: pressure
+            op: lt
+            value: 2
+          then:
+            action: branch
+            params:
+              conditions:
+                - when:
+                    metric: humidity
+                    op: gte
+                    value: 90
+                  then:
+                    action: notify
+                - when:
+                    metric: humidity
+                    op: lt
+                    value: 90
+                  then:
+                    action: retry
+                    params:
+                      attempts: 2
+    - id: s2
+      action: wait
+      duration: 5
+      tags: []
+      conditions: []
+    - id: s3
+      action: report
+      extraArgs: []
