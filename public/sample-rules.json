@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "示例卷宗编目规则",
+  "ignore": ["**/.DS_Store", "**/Thumbs.db", "**/desktop.ini"],
+  "checks": {
+    "missingPages": {
+      "enabled": true,
+      "rules": [
+        {
+          "id": "卷宗 001 页码连续性",
+          "directory": "卷宗-001",
+          "pattern": "^页-(\\d{3})\\.(tif|tiff|jpg|jpeg|png)$",
+          "start": 1,
+          "end": 12,
+          "extensions": ["tif", "tiff", "jpg", "jpeg", "png"]
+        }
+      ]
+    },
+    "namingConflicts": {
+      "enabled": true,
+      "scope": ".",
+      "caseInsensitive": true,
+      "unicodeNormalize": true,
+      "sameStem": false,
+      "invalidCharacters": "/\\:*?\"<>|"
+    },
+    "emptyDirectories": {
+      "enabled": true,
+      "ignore": ["**/.git", "**/.cache"]
+    },
+    "duplicates": {
+      "enabled": true,
+      "minSize": 1
+    }
+  }
+}
